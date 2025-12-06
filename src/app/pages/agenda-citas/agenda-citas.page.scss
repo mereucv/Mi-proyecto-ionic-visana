@@ -1,0 +1,59 @@
+/* Ajustes de la tarjeta de citas */
+ion-card {
+  margin: 12px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+
+  ion-card-header {
+    ion-card-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    ion-card-subtitle {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  }
+
+  ion-card-content p {
+    font-size: 0.95rem;
+    margin: 4px 0;
+  }
+
+  ion-button {
+    margin-top: 8px;
+  }
+}
+
+/* FAB centrado y flotante */
+ion-fab {
+  bottom: 70px; /* separa el FAB de la barra inferior */
+  z-index: 999;
+}
+
+ion-fab-button {
+  width: 60px;
+  height: 60px;
+  font-size: 28px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  border-radius: 50% !important; /* 🔹 asegura que sea totalmente circular */
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Barra inferior botones centrados */
+ion-footer ion-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

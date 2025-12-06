@@ -1,0 +1,77 @@
+<ion-header translucent="true">
+  <ion-toolbar color="primary">
+    <ion-title>Agenda de {{ paciente.nombre }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Lista de citas -->
+  <ion-card *ngFor="let cita of citas">
+    <ion-card-header>
+      <ion-card-title>{{ cita.motivo }}</ion-card-title>
+      <ion-card-subtitle>{{ cita.fecha }} - {{ cita.hora }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Observaciones:</strong> {{ cita.observaciones }}</p>
+      <ion-button fill="outline" size="small" slot="start" (click)="generarPDF(cita)">
+        Generar PDF
+      </ion-button>
+      <ion-button fill="outline" color="danger" size="small" slot="end" (click)="eliminarCita(cita)">
+        Eliminar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Formulario inline para agregar cita -->
+  <ion-card *ngIf="mostrarFormulario">
+    <ion-card-header>
+      <ion-card-title>Nueva Cita</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Motivo</ion-label>
+        <ion-input [(ngModel)]="nuevaCita.motivo"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Observaciones</ion-label>
+        <ion-textarea [(ngModel)]="nuevaCita.observaciones"></ion-textarea>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" class="ion-margin-top" (click)="guardarCita()">
+        Guardar
+      </ion-button>
+      <ion-button expand="block" color="medium" class="ion-margin-top" (click)="toggleFormulario()">
+        Cancelar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Botón flotante -->
+  <ion-fab vertical="bottom" horizontal="center" slot="fixed">
+    <ion-fab-button color="primary" (click)="toggleFormulario()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div style="display: flex; justify-content: center; gap: 50px;">
+      <ion-button fill="clear" routerLink="/inicio">
+        <ion-icon name="home-outline"></ion-icon>
+        <ion-label>Inicio</ion-label>
+      </ion-button>
+      <ion-button fill="clear" routerLink="/historia-clinica">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <ion-label>Historial</ion-label>
+      </ion-button>
+      <ion-button fill="clear" routerLink="/agenda-citas">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <ion-label>Agenda</ion-label>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

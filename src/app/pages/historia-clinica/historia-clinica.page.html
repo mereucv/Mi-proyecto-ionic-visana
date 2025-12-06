@@ -1,0 +1,150 @@
+<ion-header translucent="true">
+  <ion-toolbar color="primary">
+    <ion-title>Historia Clínica</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Tarjeta de perfil -->
+  <ion-card class="perfil-card">
+    <ion-card-content class="perfil-card-content">
+      <div class="perfil-imagen">
+        <ion-img [src]="paciente.foto || 'assets/icon/default-avatar.png'"></ion-img>
+      </div>
+      <div class="perfil-info">
+        <ion-card-title>{{ paciente.nombre }}</ion-card-title>
+        <p>Edad: {{ paciente.edad }} años</p>
+        <p>Tipo de Sangre: {{ paciente.tipoSangre }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Segmentos principales -->
+  <ion-segment [(ngModel)]="vistaActiva" color="primary">
+    <ion-segment-button value="consultas">
+      <ion-icon name="medkit-outline"></ion-icon>
+      <ion-label>Consultas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="diagnosticos">
+      <ion-icon name="pulse-outline"></ion-icon>
+      <ion-label>Diagnósticos</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="recetas">
+      <ion-icon name="receipt-outline"></ion-icon>
+      <ion-label>Recetas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="examenes">
+      <ion-icon name="flask-outline"></ion-icon>
+      <ion-label>Exámenes</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div [ngSwitch]="vistaActiva">
+
+    <!-- Consultas -->
+    <ion-card *ngSwitchCase="'consultas'">
+      <ion-card-header>
+        <ion-card-title>Consultas Médicas</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let c of consultas">
+            <ion-label>
+              <h2>{{ c.fecha }} - {{ c.medico }}</h2>
+              <p><strong>Motivo:</strong> {{ c.motivo }}</p>
+              <p><strong>Observaciones:</strong> {{ c.observaciones }}</p>
+            </ion-label>
+            <ion-button fill="outline" size="small" slot="end" (click)="verConsulta(c)">
+              Ver PDF
+            </ion-button>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Diagnósticos -->
+    <ion-card *ngSwitchCase="'diagnosticos'">
+      <ion-card-header>
+        <ion-card-title>Diagnósticos y Tratamientos</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let d of diagnosticos">
+            <ion-label>
+              <h2>{{ d.enfermedad }}</h2>
+              <p><strong>Tratamiento:</strong> {{ d.tratamiento }}</p>
+              <p><strong>Observaciones:</strong> {{ d.detalles }}</p>
+            </ion-label>
+            <ion-button fill="outline" size="small" slot="end" (click)="verDiagnostico(d)">
+              Ver PDF
+            </ion-button>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Recetas -->
+    <ion-card *ngSwitchCase="'recetas'">
+      <ion-card-header>
+        <ion-card-title>Recetas Emitidas</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let r of recetas">
+            <ion-label>
+              <h2>{{ r.medicamento }}</h2>
+              <p>Dosis: {{ r.dosis }}</p>
+              <p>Duración: {{ r.duracion }}</p>
+            </ion-label>
+            <ion-button fill="outline" size="small" slot="end" (click)="verReceta(r)">
+              Ver PDF
+            </ion-button>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Exámenes -->
+    <ion-card *ngSwitchCase="'examenes'">
+      <ion-card-header>
+        <ion-card-title>Exámenes y Resultados</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let e of examenes">
+            <ion-label>
+              <h2>{{ e.tipo }}</h2>
+              <p><strong>Fecha:</strong> {{ e.fecha }}</p>
+              <p><strong>Resultado:</strong> {{ e.resultado }}</p>
+            </ion-label>
+            <ion-button fill="outline" size="small" slot="end" (click)="verExamen(e)">
+              Ver PDF
+            </ion-button>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div style="display: flex; justify-content: center; gap: 30px;">
+      <ion-button fill="clear" routerLink="/inicio">
+        <ion-icon name="home-outline"></ion-icon>
+        <ion-label>Inicio</ion-label>
+      </ion-button>
+      <ion-button fill="clear" routerLink="/historia-clinica">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <ion-label>Historial</ion-label>
+      </ion-button>
+      <ion-button fill="clear" routerLink="/agenda-citas">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <ion-label>Agenda</ion-label>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

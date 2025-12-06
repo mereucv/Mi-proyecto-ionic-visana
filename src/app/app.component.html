@@ -1,0 +1,17 @@
+<ion-app>
+  <ion-router-outlet></ion-router-outlet>
+</ion-app>
+<ion-app>
+  <ion-router-outlet></ion-router-outlet>
+
+  <ion-fab
+    *ngIf="showInstallButton"
+    vertical="bottom"
+    horizontal="end"
+    slot="fixed"
+  >
+    <ion-fab-button color="primary" (click)="installPWA()">
+      <ion-icon name="download-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-app>
